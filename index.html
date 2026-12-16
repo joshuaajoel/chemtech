@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>CHEMTECH</title>
+<meta name="description" content="Build molecules from atoms, look inside them, and try them in the labs. Free, in your browser.">
+<meta name="theme-color" content="#E8ECF3">
+<meta property="og:title" content="CHEMTECH">
+<meta property="og:description" content="Build Chemistry. Understand Matter.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<div id="loading" role="status">
+  <img src="logo.png" alt="CHEMTECH" width="230">
+  <div class="track"><i id="part"></i></div>
+  <p id="step">Getting things ready…</p>
+</div>
+<noscript><p style="padding:2rem">CHEMTECH needs JavaScript. Switch it on in your browser's settings, then load this page again.</p></noscript>
+<script src="qt.js"></script>
+<script type="module" src="start.js"></script>
+</body>
+</html>
