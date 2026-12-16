@@ -23,6 +23,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #loading.gone { opacity: 0; pointer-events: none; }
 #loading img { max-width: 60vw; height: auto; }
 #loading p { margin: 0; max-width: 34ch; }
+#loading #why { min-height: 3em; font-size: 13px; color: var(--window-muted); }
 .track { width: 230px; height: 6px; border-radius: 3px; background: var(--soft-line); overflow: hidden; }
 .track i { display: block; height: 100%; width: 3%; background: var(--accent); border-radius: 3px; transition: width .6s; }
 .stuck .track { display: none; }

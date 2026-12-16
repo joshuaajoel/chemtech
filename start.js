@@ -5,6 +5,10 @@ const QT = window.QT, $ = (id) => document.getElementById(id);
 let done = 0;
 
 function step(words, part) { done = Math.max(done, part); $("step").textContent = words; $("part").style.width = done + "%"; }
+// The bar creeps on during a long download, so it's clear that something is happening.
+const creep = setInterval(() => { if (done < 92) { done += (94 - done) * .018; $("part").style.width = done + "%"; } }, 400);
+const slow = setTimeout(() => { $("why").textContent = "The first visit downloads about 10 MB, which can take up to a minute. After that it opens in seconds."; }, 3500);
+
 function script(src) {
   return new Promise((yes, no) => {
     const s = document.createElement("script");
@@ -55,6 +59,7 @@ async function start() {
   step("Opening the workspace…", 84);
   await new Promise((r) => setTimeout(r, 30));      // let the words appear first
   python.runPython("import sys\nsys.path[:0] = ['/app', '/app/shim']\nimport boot\nboot.start()");
+  clearInterval(creep); clearTimeout(slow);
   step("Ready", 100);
   console.info("Ready in " + (performance.now() / 1000).toFixed(1) + " s");
   $("loading").classList.add("gone");
@@ -65,6 +70,7 @@ async function start() {
 
 start().catch((e) => {
   console.error(e);
+  clearInterval(creep); clearTimeout(slow); $("why").textContent = "";
   $("loading").classList.add("stuck");
   $("step").textContent = navigator.onLine ? "CHEMTECH couldn't start. Load the page again, or try an up-to-date Chrome, Edge, Firefox or Safari."
     : "You're offline. Connect to the internet and load the page again.";
